@@ -1,0 +1,51 @@
+@page
+@model SafeVault.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h1>Admin Dashboard</h1>
+
+<p>Benvenuto @User.Identity?.Name!</p>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Utenti totali</h5>
+                <p class="card-text display-6">@Model.TotalUsers</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Admin</h5>
+                <p class="card-text display-6">@Model.TotalAdmins</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">User</h5>
+                <p class="card-text display-6">@Model.TotalUsersRole</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Guest</h5>
+                <p class="card-text display-6">@Model.TotalGuests</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<p>
+    <a asp-page="/Index" class="btn btn-secondary">Torna alla Home</a>
+</p>

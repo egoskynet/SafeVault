@@ -1,35 +1,29 @@
 ﻿@page
 @model SafeVault.Pages.IndexModel
 @{
-    ViewData["Title"] = "SafeVault Registrazione";
+    ViewData["Title"] = "SafeVault - Home";
 }
 
-<h1>@ViewData["Title"]</h1>
+<h1>SafeVault</h1>
 
-@if (TempData["SuccessMessage"] != null)
+@if (User.Identity?.IsAuthenticated ?? false)
 {
-    <div class="alert alert-success" role="alert">
-        @TempData["SuccessMessage"]
-    </div>
+    <p>Ciao, @User.Identity!.Name!</p>
+
+    <ul>
+        <li><a asp-page="/Account/Logout">Logout</a></li>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <li><a asp-page="/Admin/Index">Admin Dashboard</a></li>
+        }
+    </ul>
 }
-
-<form method="post">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-    <div class="form-group">
-        <label asp-for="Input.Username"></label>
-        <input asp-for="Input.Username" class="form-control" />
-        <span asp-validation-for="Input.Username" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="Input.Email"></label>
-        <input asp-for="Input.Email" class="form-control" type="email" />
-        <span asp-validation-for="Input.Email" class="text-danger"></span>
-    </div>
-    <button type="submit" class="btn btn-primary">Register</button>
-</form>
-
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+else
+{
+    <p>Wellcome to SafeVault. Sign in or sign up to continue.</p>
+    <ul>
+        <li><a asp-page="/Account/Login">Sign in</a></li>
+        <li><a asp-page="/Account/Register">Sign up</a></li>
+    </ul>
 }
